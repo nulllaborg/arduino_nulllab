@@ -89,16 +89,21 @@ static const uint8_t A2 = 16;
 static const uint8_t A3 = 17;
 static const uint8_t A4 = 18;
 static const uint8_t A5 = 19;
+
 #if defined(__LGT8FX8E__) || defined(__LGT8FX8P__)
 static const uint8_t A6 = 20;
 static const uint8_t A7 = 21;
-static const uint8_t A10 = 25;
-
 #if defined(__LGT8FX8P48__)
 static const uint8_t A8 = 23;
 static const uint8_t A9 = 24;
-//static const uint8_t A10 = 25;
 static const uint8_t A11 = 26;
+#define PIN_A8   (23)
+#define PIN_A9   (24)
+#define PIN_A11  (26)
+#endif
+#if defined(__LGT8FX8P__)
+static const uint8_t A10 = 25;
+#define PIN_A10   (25)
 #endif
 #endif
 
@@ -136,7 +141,7 @@ static const uint8_t A11 = 26;
 #define	F0	24
 #define	E6	25
 #define	E7	26
-//#define D22 	22	/* PB6 */
+#define D22 	22	/* PB6 */
 #define D23 	23	/* A8 - PC7 */
 #define D24 	24	/* A9 - PF0 */
 #define D25 	25	/* A10 - PE6 */
@@ -154,7 +159,7 @@ static const uint8_t A11 = 26;
 #define	F6	38
 #define	F7	39
 
-//#define D27	27	/* PB7 */
+#define D27	27	/* PB7 */
 #define	D28	28	/* PC6 */
 #define D29	29 	/* PE0 */
 #define D30	30	/* PE2 */
@@ -178,14 +183,14 @@ static const uint8_t A11 = 26;
 #define E0	22
 #define E2	23
 #define E4	24
-#define E5	25
-#define E6	26
+#define E6	25
+#define E5	26
 
 #define D22	22 	/* PE0 */
 #define D23	23	/* PE2 */
 #define D24	24	/* PE4 */
-#define D25	25	/* PE5 */
-#define D26	26	/* PE6 */
+#define D26	25	/* PE5 */
+#define D25	26	/* PE6 */
 #define D27 27	/* PB6 */
 #define D28	28	/* PB7 */
 
@@ -205,6 +210,13 @@ static const uint8_t A11 = 26;
 #define	AGND	29
 #define	DACO	30
 #define	PGAO	32
+#endif
+
+#if defined(__LGT8F__)
+#define XCK_DDR   DDRD
+#define XCK_PORT  PORTD
+#define XCK_PIN   PIND
+#define XCK_BIT   (4)
 #endif
 
 #define digitalPinToPCICR(p)    (((p) >= 0 && (p) <= 21) ? (&PCICR) : ((uint8_t *)0))
@@ -381,16 +393,16 @@ const uint8_t PROGMEM digital_pin_to_bit_mask_PGM[] = {
 	_BV(1), /* 33, port F1 */
 	_BV(2), /* 34, port F2 */
 	_BV(3), /* 35, port F3 */
-	_BV(4), /* 34, port F4 */
-	_BV(5), /* 34, port F5 */
-	_BV(6), /* 34, port F6 */
-	_BV(7), /* 34, port F7 */
+	_BV(4), /* 36, port F4 */
+	_BV(5), /* 37, port F5 */
+	_BV(6), /* 38, port F6 */
+	_BV(7), /* 39, port F7 */
 #else
 	_BV(0), /* 22, port E0 */
 	_BV(2), /* 23, port E2 */ 
 	_BV(4), /* 24, port E4 */
-	_BV(5), /* 25, port E5 */
-	_BV(6), /* 26, port E6 */
+	_BV(6), /* 25, port E6 */
+	_BV(5), /* 26, port E5 */
 	_BV(6), /* 27, port B6 */
 	_BV(7), /* 28, port B7 */
 #endif
